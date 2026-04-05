@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tonic Gym Pro — Case Study | Zunayed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── CASE STUDY SPECIFIC ── */
+    .cs-hero {
+      min-height: 52vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 8rem 4rem 4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .cs-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(200,240,74,0.03) 0, rgba(200,240,74,0.03) 1px, transparent 0, transparent 80px),
+        repeating-linear-gradient(0deg, rgba(200,240,74,0.03) 0, rgba(200,240,74,0.03) 1px, transparent 0, transparent 80px);
+      pointer-events: none;
+    }
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted2);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+      transition: color 0.2s;
+    }
+    .cs-back:hover { color: var(--accent); }
+    .cs-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .cs-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .cs-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .cs-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .cs-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .cs-meta-value {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    /* ── OVERVIEW ── */
+    .cs-section { padding: 5rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .cs-overview-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .cs-overview-text p {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--muted2);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+    .cs-overview-text p strong { color: var(--text); font-weight: 400; }
+
+    .cs-skills-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .cs-skills-box-title {
+      background: var(--surface);
+      padding: 1rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .cs-skill-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .cs-skill-row:last-child { border-bottom: none; }
+    .cs-skill-row:hover { background: var(--surface); }
+    .cs-skill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .cs-skill-name {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* ── WHAT I LEARNED ── */
+    .cs-learned-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .cs-learn-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      background: var(--surface);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cs-learn-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .cs-learn-icon {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .cs-learn-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .cs-learn-desc {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted2);
+      line-height: 1.7;
+    }
+
+    /* ── FUNNEL FLOW DIAGRAM ── */
+    .funnel-flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 2rem 0;
+      margin-top: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .flow-step {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .flow-box {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      text-align: center;
+      min-width: 100px;
+      transition: border-color 0.2s;
+    }
+    .flow-box:hover { border-color: var(--accent); }
+    .flow-box-icon { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .flow-box-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted2);
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+    }
+    .flow-box.highlight { border-color: var(--accent); background: var(--accent-dim); }
+    .flow-box.highlight .flow-box-label { color: var(--accent); }
+    .flow-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0 0.4rem;
+      flex-shrink: 0;
+    }
+
+    /* ── FUNNEL PAGES GRID ── */
+    .funnel-pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .funnel-page-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+      transition: transform 0.25s, border-color 0.25s;
+      text-decoration: none;
+      display: block;
+    }
+    .funnel-page-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .funnel-page-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .fp1 .funnel-page-thumb { background: linear-gradient(135deg, #0d1a1f, #0a2a1a); }
+    .fp2 .funnel-page-thumb { background: linear-gradient(135deg, #0f0f1f, #1a0f2e); }
+    .fp3 .funnel-page-thumb { background: linear-gradient(135deg, #1f1200, #2e1a00); }
+    .fp4 .funnel-page-thumb { background: linear-gradient(135deg, #1a0a0a, #2a0f0f); }
+    .funnel-page-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+    }
+    .fp1 .funnel-page-thumb::before { background: repeating-linear-gradient(45deg, var(--accent) 0, var(--accent) 1px, transparent 0, transparent 30px); }
+    .fp2 .funnel-page-thumb::before { background: radial-gradient(ellipse at 30% 70%, rgba(120,80,255,0.3) 0%, transparent 60%); }
+    .fp3 .funnel-page-thumb::before { background: repeating-linear-gradient(0deg, rgba(255,180,0,0.1) 0, rgba(255,180,0,0.1) 1px, transparent 0, transparent 16px); }
+    .fp4 .funnel-page-thumb::before { background: radial-gradient(ellipse at 70% 30%, rgba(255,80,80,0.2) 0%, transparent 60%); }
+
+    .live-badge {
+      position: absolute;
+      top: 0.6rem; right: 0.6rem;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .funnel-page-body { padding: 1.25rem; }
+    .funnel-page-num {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .funnel-page-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .funnel-page-desc {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--muted2);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+    .funnel-page-link {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ── DIVIDER ── */
+    .cs-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── BACK FOOTER ── */
+    .cs-footer-bar {
+      padding: 2.5rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cs-footer-bar p {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero { padding: 7rem 1.5rem 3rem; }
+      .cs-section { padding: 4rem 1.5rem; }
+      .cs-overview-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cs-meta { gap: 1.2rem; }
+      .cs-footer-bar { flex-direction: column; gap: 0.75rem; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">Z<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- CASE STUDY HERO -->
+  <div class="cs-hero">
+    <a href="index.html" class="cs-back">← Back to Portfolio</a>
+    <p class="cs-tag">// Case Study — E-Commerce Funnel Development</p>
+    <h1 class="cs-title">Tonic Gym Pro</h1>
+    <div class="cs-meta">
+      <div class="cs-meta-item">
+        <span class="cs-meta-label">Platform</span>
+        <span class="cs-meta-value">CheckoutChamp</span>
+      </div>
+      <div class="cs-meta-item">
+        <span class="cs-meta-label">Role</span>
+        <span class="cs-meta-value">Funnel Developer</span>
+      </div>
+      <div class="cs-meta-item">
+        <span class="cs-meta-label">Period</span>
+        <span class="cs-meta-value">Nov 2025 – Feb 2026</span>
+      </div>
+      <div class="cs-meta-item">
+        <span class="cs-meta-label">Live Pages</span>
+        <span class="cs-meta-value">4 Funnels</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <!-- OVERVIEW -->
+  <div class="cs-section">
+    <p class="section-label reveal">// Overview</p>
+    <div class="cs-overview-grid">
+      <div class="cs-overview-text reveal">
+        <p>
+          At Tonic Gym Pro, I worked as a <strong>CheckoutChamp funnel developer</strong> building and maintaining
+          supplement e-commerce funnels from scratch. Each funnel involved multiple traffic sources — Shopify,
+          native ads, list-based traffic — converging into a structured landing page → order form → upsell → thank you flow.
+        </p>
+        <p>
+          My work covered the full stack of funnel development: custom <strong>HTML/CSS theming</strong> inside
+          CheckoutChamp's editor, JavaScript-based interactions, CRM workflow configuration, payment gateway
+          connection, and A/B split testing across page variants.
+        </p>
+        <p>
+          This wasn't just designing pages — it was learning how <strong>conversion architecture works</strong>:
+          why a page is structured a certain way, how traffic flows through a funnel, and what makes a visitor
+          become a customer. Like Aristotle's notion of understanding causes — I wasn't just building,
+          I was learning why each piece exists.
+        </p>
+      </div>
+      <div class="cs-skills-box reveal">
+        <div class="cs-skills-box-title">Skills Demonstrated</div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">CheckoutChamp funnel architecture</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">Custom HTML/CSS theming</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">JavaScript interactions & tracking</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">CRM integration & lead flow</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">Payment gateway setup</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">A/B split testing</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">Shopify + native traffic integration</span></div>
+        <div class="cs-skill-row"><span class="cs-skill-dot"></span><span class="cs-skill-name">Upsell / downsell page design</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <!-- FUNNEL FLOW -->
+  <div class="cs-section">
+    <p class="section-label reveal">// How a Funnel Works</p>
+    <h2 class="section-title reveal" style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:0.75rem;">The flow I built — end to end</h2>
+    <p style="font-family:var(--font-mono);font-size:0.82rem;color:var(--muted2);margin-bottom:0;" class="reveal">
+      Every funnel follows a conversion architecture. Traffic enters, gets filtered, and is guided through a sequence designed to maximize value per visitor.
+    </p>
+
+    <div class="funnel-flow reveal">
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-icon">📣</div>
+          <div class="flow-box-label">Traffic Source<br>(Shopify / Native / List)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-box highlight">
+          <div class="flow-box-icon">📄</div>
+          <div class="flow-box-label">Landing Page<br>(A/B variants)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-box highlight">
+          <div class="flow-box-icon">🛒</div>
+          <div class="flow-box-label">Order Form<br>(Custom themed)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-box highlight">
+          <div class="flow-box-icon">⬆️</div>
+          <div class="flow-box-label">Upsell Page<br>(One-click)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-icon">⬇️</div>
+          <div class="flow-box-label">Downsell<br>(If declined)</div>
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-box">
+          <div class="flow-box-icon">✅</div>
+          <div class="flow-box-label">Thank You<br>+ CRM trigger</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <!-- WHAT I LEARNED -->
+  <div class="cs-section">
+    <p class="section-label reveal">// What I Learned</p>
+    <h2 class="section-title reveal" style="font-size:clamp(1.5rem,3vw,2.2rem);">Funnel development teaches you to think like a customer</h2>
+    <div class="cs-learned-grid reveal">
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">🏗️</div>
+        <div class="cs-learn-title">Funnel Architecture</div>
+        <div class="cs-learn-desc">How traffic sources, landing pages, order forms, upsells, and CRM connect into one conversion system.</div>
+      </div>
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">🎨</div>
+        <div class="cs-learn-title">Platform-level CSS</div>
+        <div class="cs-learn-desc">Working within CheckoutChamp's CSS variable system and rich text editor constraints to produce pixel-precise designs.</div>
+      </div>
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">🔀</div>
+        <div class="cs-learn-title">A/B Split Testing</div>
+        <div class="cs-learn-desc">Setting up variant pages and understanding what metrics determine a winner in a live funnel environment.</div>
+      </div>
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">💳</div>
+        <div class="cs-learn-title">Payment & CRM Flows</div>
+        <div class="cs-learn-desc">Connecting payment gateways, configuring CRM triggers on purchase events, and managing lead data pipelines.</div>
+      </div>
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">📊</div>
+        <div class="cs-learn-title">Conversion Thinking</div>
+        <div class="cs-learn-desc">Every element on a funnel page has a purpose. Learning to think about why layouts, copy placement, and CTAs are structured the way they are.</div>
+      </div>
+      <div class="cs-learn-card">
+        <div class="cs-learn-icon">🔗</div>
+        <div class="cs-learn-title">Multi-source Traffic</div>
+        <div class="cs-learn-desc">Managing Shopify cart entries, native ad traffic, and list-based audiences converging into a single funnel flow.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="cs-divider">
+
+  <!-- LIVE FUNNEL PAGES -->
+  <div class="cs-section">
+    <p class="section-label reveal">// 4 Live Sample Pages</p>
+    <h2 class="section-title reveal" style="font-size:clamp(1.5rem,3vw,2.2rem);">Click to view the actual funnels</h2>
+    <div class="funnel-pages-grid reveal">
+
+      <a href="https://try.thegreatproject.com/eg-lis6-v3" target="_blank" class="funnel-page-card fp1">
+        <div class="funnel-page-thumb">
+          <span>🛡️</span>
+          <span class="live-badge">Live</span>
+        </div>
+        <div class="funnel-page-body">
+          <p class="funnel-page-num">// Funnel 01</p>
+          <h3 class="funnel-page-title">Estro Guard+</h3>
+          <p class="funnel-page-desc">Hormone-support supplement funnel. Multi-source traffic with long-form landing page, CRM integration, and upsell flow.</p>
+          <span class="funnel-page-link">View live page →</span>
+        </div>
+      </a>
+
+      <a href="https://try.thegreatproject.com/sr-lis3-v1" target="_blank" class="funnel-page-card fp2">
+        <div class="funnel-page-thumb">
+          <span>😴</span>
+          <span class="live-badge">Live</span>
+        </div>
+        <div class="funnel-page-body">
+          <p class="funnel-page-num">// Funnel 02</p>
+          <h3 class="funnel-page-title">Sleep Reset+</h3>
+          <p class="funnel-page-desc">Sleep supplement funnel with Shopify + list traffic, multiple LP variants (v1–v3), and A/B tested order form flow.</p>
+          <span class="funnel-page-link">View live page →</span>
+        </div>
+      </a>
+
+      <a href="https://try.thegreatproject.com/nt-lis3-v1" target="_blank" class="funnel-page-card fp3">
+        <div class="funnel-page-thumb">
+          <span>⚡</span>
+          <span class="live-badge">Live</span>
+        </div>
+        <div class="funnel-page-body">
+          <p class="funnel-page-num">// Funnel 03</p>
+          <h3 class="funnel-page-title">T-Boost</h3>
+          <p class="funnel-page-desc">Testosterone-support funnel with native ad traffic (TORW/GLP1), A/B split test on landing page, and variant order forms.</p>
+          <span class="funnel-page-link">View live page →</span>
+        </div>
+      </a>
+
+      <a href="https://try.thegreatproject.com/ab-lp8-v1" target="_blank" class="funnel-page-card fp4">
+        <div class="funnel-page-thumb">
+          <span>💪</span>
+          <span class="live-badge">Live</span>
+        </div>
+        <div class="funnel-page-body">
+          <p class="funnel-page-num">// Funnel 04</p>
+          <h3 class="funnel-page-title">Power ABS Stimulator 2025</h3>
+          <p class="funnel-page-desc">Shopify cart-based funnel with 2 LP variants, A/B split entry, upsell + downsell pages, and thank you confirmation.</p>
+          <span class="funnel-page-link">View live page →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER BAR -->
+  <div class="cs-footer-bar">
+    <a href="index.html" class="cs-back" style="margin-bottom:0;">← Back to Portfolio</a>
+    <p>© 2026 <span style="color:var(--accent);">Zunayed Ahmed</span></p>
+  </div>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    });
+
+    function lerpRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+      requestAnimationFrame(lerpRing);
+    }
+    lerpRing();
+
+    document.querySelectorAll('a, button, .cs-learn-card, .funnel-page-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.style.width = '56px'; ring.style.height = '56px';
+        ring.style.borderColor = 'rgba(200,240,74,0.7)';
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.style.width = '36px'; ring.style.height = '36px';
+        ring.style.borderColor = 'rgba(200,240,74,0.4)';
+      });
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+
+</body>
+</html>
